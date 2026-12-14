@@ -40,7 +40,7 @@ if "messages" not in st.session_state:
 
 if "chat" not in st.session_state or st.session_state.get("system_prompt") != system_prompt:
     st.session_state.chat = client.chats.create(
-        model="gemini-2.5-flash",
+        model="gemini-3.5-flash-lite",
         config=types.GenerateContentConfig(system_instruction=system_prompt),
     )
     st.session_state.system_prompt = system_prompt
@@ -58,8 +58,4 @@ if prompt := chat_input("Ask me anything..."):
         def stream_chunks():
             for chunk in st.session_state.chat.send_message_stream(prompt):
                 if chunk.text:
-                    yield chunk.text
-
-        reply = st.write_stream(stream_chunks())
-
-    st.session_state.messages.append({"role": "assistant", "content": reply})
+                    yield chunk.
