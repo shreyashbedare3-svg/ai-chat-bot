@@ -58,4 +58,4 @@ if prompt := chat_input("Ask me anything..."):
         def stream_chunks():
             for chunk in st.session_state.chat.send_message_stream(prompt):
                 if chunk.text:
-                    yield chunk.
+                    yield chunk.text
